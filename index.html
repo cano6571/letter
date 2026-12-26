@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0e221c">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="Carta de Navidad interactiva">
+  <!-- =========================================================
+       TÍTULO DE LA PESTAÑA DEL NAVEGADOR (Puedes personalizarlo)
+       ========================================================= -->
+  <title>Una carta para ti</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- Fondo sutil de copos de nieve (se desactiva con prefers-reduced-motion) -->
+  <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Guirnalda superior discreta de luces cálidas -->
+  <div class="lights" aria-hidden="true">
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+  </div>
+
+  <!-- Ramas de pino decorativas en las esquinas (SVG propios en ./assets/) -->
+  <img src="./assets/pine-corner.svg" alt="" class="corner-pine corner-pine--tl" aria-hidden="true">
+  <img src="./assets/pine-corner.svg" alt="" class="corner-pine corner-pine--tr" aria-hidden="true">
+  <img src="./assets/pine-corner.svg" alt="" class="corner-pine corner-pine--bl" aria-hidden="true">
+  <img src="./assets/pine-corner.svg" alt="" class="corner-pine corner-pine--br" aria-hidden="true">
+
+  <!-- Control discreto para pausar o reanudar los copos y luces -->
+  <button
+    type="button"
+    id="toggle-motion-btn"
+    class="motion-toggle"
+    aria-pressed="false"
+    aria-label="Pausar animaciones decorativas"
+    title="Pausar animaciones"
+  >
+    <span class="motion-toggle__icon" aria-hidden="true">❄</span>
+    <span class="motion-toggle__label">Pausar nieve</span>
+  </button>
+
+  <main class="stage">
+    <!-- =======================================================
+         VISTA 1: SOBRE NAVIDEÑO CERRADO
+         ======================================================= -->
+    <section
+      id="envelope-view"
+      class="view view--envelope is-active"
+      aria-label="Sobre de la carta de Navidad"
+    >
+      <header class="envelope-intro">
+        <!-- =====================================================
+             EDITAR: Dedicatoria corta sobre el sobre (opcional)
+             ===================================================== -->
+<p class="envelope-eyebrow">
+    <span>Para:</span> JHULIANA CHAVEZ
+</p>        <p class="envelope-subtitle">Feliz Navidad 2026</p>
+      </header>
+
+      <div class="envelope-wrapper">
+        <button
+          type="button"
+          id="envelope-btn"
+          class="envelope"
+          aria-expanded="false"
+          aria-controls="letter-view"
+          aria-label="Abrir sobre para leer la carta"
+        >
+          <!-- Sombra suave en la base -->
+          <span class="envelope__shadow" aria-hidden="true"></span>
+
+          <!-- Cuerpo interior del sobre -->
+          <span class="envelope__back" aria-hidden="true"></span>
+
+          <!-- Vista previa de la carta que asoma al abrir -->
+          <span class="envelope__letter-preview" aria-hidden="true">
+            <span class="preview-frame">
+              <img src="./assets/wax-seal-star.svg" alt="" class="preview-star">
+              <span class="preview-line preview-line--title"></span>
+              <span class="preview-line"></span>
+              <span class="preview-line"></span>
+              <span class="preview-line preview-line--short"></span>
+            </span>
+          </span>
+
+          <!-- Solapas laterales e inferior del sobre -->
+          <span class="envelope__pocket-left" aria-hidden="true"></span>
+          <span class="envelope__pocket-right" aria-hidden="true"></span>
+          <span class="envelope__pocket-bottom" aria-hidden="true"></span>
+
+          <!-- Líneas doradas delicadas de los pliegues -->
+          <span class="envelope__fold-line envelope__fold-line--left" aria-hidden="true"></span>
+          <span class="envelope__fold-line envelope__fold-line--right" aria-hidden="true"></span>
+
+          <!-- Solapa superior animada -->
+          <span class="envelope__flap" aria-hidden="true"></span>
+
+          <!-- Sello de lacre rojo oscuro con estrella dorada -->
+          <span class="envelope__seal" aria-hidden="true">
+            <img src="./assets/wax-seal-star.svg" alt="" class="envelope__seal-icon">
+          </span>
+        </button>
+      </div>
+
+      <p class="envelope-hint">Pulsa el sobre para abrir</p>
+    </section>
+
+    <!-- =======================================================
+         VISTA 2: CARTA ABIERTA
+         ======================================================= -->
+    <section
+      id="letter-view"
+      class="view view--letter"
+      aria-label="Carta de Navidad abierta"
+      tabindex="-1"
+      hidden
+    >
+      <article class="letter-paper">
+        <div class="letter-frame">
+          <!-- Pequeños adornos dorados en las esquinas del papel -->
+          <span class="paper-corner paper-corner--tl" aria-hidden="true"></span>
+          <span class="paper-corner paper-corner--tr" aria-hidden="true"></span>
+          <span class="paper-corner paper-corner--bl" aria-hidden="true"></span>
+          <span class="paper-corner paper-corner--br" aria-hidden="true"></span>
+
+          <!-- ***************************************************
+               INICIO DEL CONTENIDO DE LA CARTA
+               Reemplaza únicamente los textos entre corchetes [ ].
+               No necesitas tocar las clases ni la estructura CSS.
+               *************************************************** -->
+
+          <header class="letter-header">
+            <img
+              src="./assets/wax-seal-star.svg"
+              alt=""
+              class="letter-emblem"
+              aria-hidden="true"
+            >
+            <!-- EDITAR: Fecha o lugar -->
+            <p class="letter-date">25/12/2026</p>
+
+            <!-- EDITAR: Título de la carta -->
+            <h1 class="letter-title">MERRY CHRISTMAS</h1>
+
+            <img
+              src="./assets/divider-star.svg"
+              alt=""
+              class="letter-divider"
+              aria-hidden="true"
+            >
+          </header>
+
+          <div class="letter-body">
+            <!-- EDITAR: Saludo inicial -->
+            <p class="letter-salutation">Desearte felices fiestas</p>
+
+            <!-- EDITAR: Párrafos de tu carta.
+                 Puedes agregar, duplicar o eliminar etiquetas <p> libremente.
+                 El diseño se adaptará automáticamente sin cortarse. -->
+            <p>Ante todo desearte muchos e inmensos éxitos en este nuevo año que se aproxima, que todos tus sueños se hagan realidad y que la felicidad te acompañe siempre.</p>
+
+            <p>Deseo de corazon que la vida te regale razones para hacerte sonreir, que sigas sigas siendo tu porque eso es lo que te hace muy especial para todos los que te queremos,porque tu presencia si importa para todos nosotros,quiero que alcances todos tus sueños y tus metas que tanto ansias, solo confia en ti, que no te falte fuerza para superar los dias dificiles, que sigas teniendo la esperanza de un dia llegar a tener la tranquilidad que deseas, ya que todas nuestras decisiones ya sean fracasos o exitos nos llevaron hasta aqui para conocer a todos nuestros seres queridos actualmente,se que vas a salir adelante, en algun punto vas a volver a sonreir y vas volver a ser tu, porque nada es eterno especialmente eso malestares que tienes,un dia te despertaras y ya no cargaras con ese peso que cargabas. si tienes miedo hazlo, pero hazlo con miedo.
+
+            <!-- OPCIONAL: Bloque destacado o frase especial.
+                 Si no lo necesitas, puedes borrar estas 3 líneas. -->
+            <!--
+            <blockquote class="letter-quote">
+              [Escribe aquí una frase o pensamiento especial.]
+            </blockquote>
+            -->
+          </div>
+
+          <footer class="letter-footer">
+            <img
+              src="./assets/divider-star.svg"
+              alt=""
+              class="letter-divider letter-divider--small"
+              aria-hidden="true"
+            >
+
+            <!-- EDITAR: Frase de despedida -->
+            <p class="letter-closing">Se te quiere un monton gracias por ser TÚ</p>
+
+            <!-- EDITAR: Tu nombre o firma -->
+            <p class="letter-signature">DE:MAU MAU</p>
+
+            <!-- OPCIONAL: Posdata (borra los símbolos de comentario si quieres usarla) -->
+            <!--
+            <p class="letter-ps">[P.D.: Escribe aquí tu posdata.]</p>
+            -->
+          </footer>
+
+          <!-- ***************************************************
+               FIN DEL CONTENIDO DE LA CARTA
+               *************************************************** -->
+        </div>
+      </article>
+
+      <div class="letter-actions">
+        <button type="button" id="close-letter-btn" class="btn-secondary">
+          <span aria-hidden="true">↺</span>
+          <span>Volver al sobre</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
