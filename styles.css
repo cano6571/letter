@@ -1,0 +1,998 @@
+/* ==========================================================================
+   CARTA DE NAVIDAD INTERACTIVA — ESTILOS (MOBILE FIRST)
+   Paleta: Verde pino profundo, rojo oscuro borgoña, blanco cálido y dorado.
+   Sin dependencias externas ni rutas absolutas locales.
+   ========================================================================== */
+
+:root {
+  /* Colores principales */
+  --pine-950: #0a1914;
+  --pine-900: #0e221c;
+  --pine-800: #16332a;
+  --pine-700: #1f463a;
+
+  --wine-900: #3d0d14;
+  --wine-800: #51131c;
+  --wine-700: #661924;
+  --wine-600: #7a212e;
+  --wine-500: #8e2736;
+
+  --cream-50: #fffcf6;
+  --cream-100: #faf3e6;
+  --cream-200: #f0e4ce;
+
+  --gold-200: #f1dfae;
+  --gold-300: #dfc280;
+  --gold-400: #c9a255;
+  --gold-500: #a68036;
+
+  --ink-900: #241b18;
+  --ink-700: #46352e;
+  --ink-500: #6e5950;
+
+  /* Tipografías del sistema (elegantes y 100% fiables offline) */
+  --font-serif: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
+  --font-script: "Snell Roundhand", "Apple Chancery", "Segoe Script", "Brush Script MT", Georgia, serif;
+  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Radios y sombras */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --shadow-envelope: 0 1.4rem 2.8rem rgba(4, 10, 8, 0.55);
+  --shadow-paper: 0 1.5rem 3.5rem rgba(4, 10, 8, 0.5), 0 0 0 1px rgba(201, 162, 85, 0.35);
+
+  /* Tiempos de animación */
+  --ease-elegant: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --------------------------------------------------------------------------
+   RESET Y BASE
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  min-height: 100%;
+  background-color: var(--pine-950);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+body {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
+  margin: 0;
+  color: var(--cream-100);
+  font-family: var(--font-serif);
+  background-color: var(--pine-900);
+  background-image:
+    radial-gradient(circle at 18% 14%, rgba(223, 194, 128, 0.12) 0%, rgba(223, 194, 128, 0) 42%),
+    radial-gradient(circle at 84% 22%, rgba(122, 33, 46, 0.22) 0%, rgba(122, 33, 46, 0) 46%),
+    radial-gradient(circle at 50% 85%, rgba(31, 70, 58, 0.45) 0%, rgba(14, 34, 28, 0) 55%),
+    linear-gradient(160deg, var(--pine-950) 0%, var(--pine-800) 48%, var(--pine-950) 100%);
+  overflow-x: hidden;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+[tabindex="-1"]:focus-visible {
+  outline: 2px solid var(--gold-300);
+  outline-offset: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   NIEVE EN CANVAS (Ligera, no afecta el flujo ni el scroll)
+   -------------------------------------------------------------------------- */
+.snow-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+   GUIRNALDA DE LUCES NAVIDEÑAS CÁLIDAS
+   -------------------------------------------------------------------------- */
+.lights {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  height: 2rem;
+  padding: 0 0.5rem;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.lights::before {
+  content: "";
+  position: absolute;
+  top: -0.7rem;
+  left: -2%;
+  right: -2%;
+  height: 1.35rem;
+  border-bottom: 1px solid rgba(201, 162, 85, 0.3);
+  border-radius: 0 0 50% 50%;
+}
+
+.light {
+  position: relative;
+  width: 0.38rem;
+  height: 0.5rem;
+  margin-top: 0.45rem;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: radial-gradient(circle at 50% 40%, #fff6d9 0%, #f0c975 55%, rgba(201, 162, 85, 0.15) 100%);
+  box-shadow: 0 0 0.55rem 0.12rem rgba(241, 210, 138, 0.45);
+  opacity: 0.78;
+  animation: lightGlow 3.6s ease-in-out infinite alternate;
+}
+
+.light:nth-child(2n) {
+  margin-top: 0.65rem;
+  animation-delay: -1.1s;
+  animation-duration: 4.2s;
+}
+
+.light:nth-child(3n) {
+  margin-top: 0.55rem;
+  background: radial-gradient(circle at 50% 40%, #ffe8e0 0%, #d47a7a 60%, rgba(142, 39, 54, 0.15) 100%);
+  box-shadow: 0 0 0.5rem 0.1rem rgba(212, 122, 122, 0.35);
+  animation-delay: -2.3s;
+}
+
+.light:nth-child(4n) {
+  margin-top: 0.7rem;
+  animation-delay: -0.6s;
+}
+
+.light:nth-child(n + 8) {
+  display: none;
+}
+
+@keyframes lightGlow {
+  from {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 0.95;
+    transform: scale(1.06);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   RAMAS DE PINO EN LAS ESQUINAS (Sutiles y responsive)
+   -------------------------------------------------------------------------- */
+.corner-pine {
+  position: fixed;
+  z-index: 2;
+  width: clamp(5.5rem, 22vw, 12.5rem);
+  height: auto;
+  opacity: 0.5;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.corner-pine--tl {
+  top: calc(env(safe-area-inset-top, 0px) - 0.5rem);
+  left: calc(env(safe-area-inset-left, 0px) - 0.5rem);
+}
+
+.corner-pine--tr {
+  top: calc(env(safe-area-inset-top, 0px) - 0.5rem);
+  right: calc(env(safe-area-inset-right, 0px) - 0.5rem);
+  transform: scaleX(-1);
+}
+
+.corner-pine--bl {
+  bottom: calc(env(safe-area-inset-bottom, 0px) - 0.5rem);
+  left: calc(env(safe-area-inset-left, 0px) - 0.5rem);
+  transform: scaleY(-1);
+  opacity: 0.38;
+}
+
+.corner-pine--br {
+  bottom: calc(env(safe-area-inset-bottom, 0px) - 0.5rem);
+  right: calc(env(safe-area-inset-right, 0px) - 0.5rem);
+  transform: scale(-1, -1);
+  opacity: 0.38;
+}
+
+/* --------------------------------------------------------------------------
+   BOTÓN DISCRETO PARA PAUSAR ANIMACIONES
+   -------------------------------------------------------------------------- */
+.motion-toggle {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 0.85rem);
+  right: calc(env(safe-area-inset-right, 0px) + 0.85rem);
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid rgba(223, 194, 128, 0.32);
+  border-radius: 999px;
+  background-color: rgba(10, 25, 20, 0.72);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--gold-200);
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  transition: background-color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+}
+
+.motion-toggle:hover {
+  background-color: rgba(22, 51, 42, 0.9);
+  border-color: rgba(223, 194, 128, 0.65);
+}
+
+.motion-toggle__icon {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.motion-toggle__label {
+  display: none;
+}
+
+/* Estado global con animaciones pausadas */
+body.is-motion-paused .light,
+body.is-motion-paused .envelope-wrapper,
+body.is-motion-paused .envelope-hint {
+  animation: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   ESCENARIO PRINCIPAL (Respeta safe areas de iPhone)
+   -------------------------------------------------------------------------- */
+.stage {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 4.25rem);
+  padding-right: calc(env(safe-area-inset-right, 0px) + 1rem);
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 2.5rem);
+  padding-left: calc(env(safe-area-inset-left, 0px) + 1rem);
+}
+
+.view {
+  width: 100%;
+  max-width: 44rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: opacity 0.55s var(--ease-elegant), transform 0.55s var(--ease-elegant);
+}
+
+.view[hidden] {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   VISTA 1: SOBRE NAVIDEÑO INTERACTIVO
+   -------------------------------------------------------------------------- */
+.view--envelope {
+  opacity: 0;
+  transform: translateY(0.75rem);
+}
+
+.view--envelope.is-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.view--envelope.is-fading-out {
+  opacity: 0;
+  transform: translateY(-1rem) scale(0.97);
+  pointer-events: none;
+}
+
+.envelope-intro {
+  text-align: center;
+  margin-bottom: clamp(1rem, 3.5vw, 1.75rem);
+  padding: 0 0.5rem;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.view--envelope.is-opening-state .envelope-intro,
+.view--envelope.is-opening-state .envelope-hint {
+  opacity: 0;
+  transform: translateY(-0.45rem);
+  animation: none;
+}
+
+.envelope-eyebrow {
+  margin: 0;
+  font-size: clamp(1.1rem, 4.2vw, 1.45rem);
+  font-style: italic;
+  color: var(--gold-200);
+  letter-spacing: 0.03em;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.envelope-subtitle {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-ui);
+  font-size: clamp(0.72rem, 2.5vw, 0.82rem);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: rgba(250, 243, 230, 0.72);
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.envelope-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 26rem;
+  padding-top: clamp(2.25rem, 9vw, 3.5rem);
+  padding-bottom: 1.5rem;
+  display: flex;
+  justify-content: center;
+  animation: gentleFloat 4.8s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-0.45rem);
+  }
+}
+
+/* Botón interactivo que actúa como el sobre completo */
+.envelope {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  perspective: 1200px;
+  -webkit-perspective: 1200px;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  border-radius: var(--radius-md);
+}
+
+/* Fallback para navegadores antiguos sin aspect-ratio */
+@supports not (aspect-ratio: 3 / 2) {
+  .envelope {
+    height: 0;
+    padding-bottom: 66.6667%;
+  }
+}
+
+.envelope:hover .envelope__seal,
+.envelope:focus-visible .envelope__seal {
+  transform: translate(-50%, -50%) scale(1.07);
+}
+
+.envelope__shadow {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: -1.1rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(2, 6, 5, 0.68) 0%, rgba(2, 6, 5, 0) 72%);
+  pointer-events: none;
+  transition: transform 0.6s var(--ease-elegant), opacity 0.6s var(--ease-elegant);
+}
+
+/* Interior oscuro del sobre */
+.envelope__back {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, var(--wine-900) 0%, var(--wine-800) 100%);
+  box-shadow: var(--shadow-envelope), inset 0 0 0 1px rgba(201, 162, 85, 0.4);
+  z-index: 1;
+}
+
+/* Vista previa de la hoja interior */
+.envelope__letter-preview {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 8%;
+  bottom: 8%;
+  padding: 0.45rem;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(180deg, var(--cream-50) 0%, var(--cream-200) 100%);
+  box-shadow: 0 0.25rem 0.9rem rgba(0, 0, 0, 0.28);
+  z-index: 2;
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
+  transition: transform 0.85s var(--ease-elegant) 0.35s, -webkit-transform 0.85s var(--ease-elegant) 0.35s;
+}
+
+.preview-frame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.4rem, 1.5vw, 0.6rem);
+  width: 100%;
+  height: 100%;
+  padding: 0.75rem;
+  border: 1px solid rgba(201, 162, 85, 0.55);
+  border-radius: 0.2rem;
+}
+
+.preview-star {
+  width: clamp(1.3rem, 5vw, 1.85rem);
+  height: auto;
+  opacity: 0.78;
+}
+
+.preview-line {
+  display: block;
+  width: 70%;
+  height: 2px;
+  border-radius: 2px;
+  background-color: rgba(102, 25, 36, 0.2);
+}
+
+.preview-line--title {
+  width: 45%;
+  height: 3px;
+  background-color: rgba(166, 128, 54, 0.45);
+}
+
+.preview-line--short {
+  width: 52%;
+}
+
+/* Bolsillo frontal (triángulos izquierda, derecha e inferior con clip-path responsive) */
+.envelope__pocket-left,
+.envelope__pocket-right,
+.envelope__pocket-bottom {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.envelope__pocket-left {
+  background: linear-gradient(115deg, var(--wine-600) 0%, var(--wine-800) 100%);
+  -webkit-clip-path: polygon(0 0, 52% 52%, 0 100%);
+  clip-path: polygon(0 0, 52% 52%, 0 100%);
+}
+
+.envelope__pocket-right {
+  background: linear-gradient(245deg, var(--wine-600) 0%, var(--wine-800) 100%);
+  -webkit-clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+  clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+}
+
+.envelope__pocket-bottom {
+  background: linear-gradient(0deg, var(--wine-700) 0%, var(--wine-600) 68%, var(--wine-500) 100%);
+  -webkit-clip-path: polygon(0 100%, 50% 47%, 100% 100%);
+  clip-path: polygon(0 100%, 50% 47%, 100% 100%);
+  z-index: 4;
+}
+
+/* Ribete fino dorado en los pliegues */
+.envelope__fold-line {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+  pointer-events: none;
+  z-index: 4;
+  background: rgba(223, 194, 128, 0.35);
+}
+
+.envelope__fold-line--left {
+  -webkit-clip-path: polygon(0 100%, 50% 47%, 50.6% 47.6%, 0.7% 100%);
+  clip-path: polygon(0 100%, 50% 47%, 50.6% 47.6%, 0.7% 100%);
+}
+
+.envelope__fold-line--right {
+  -webkit-clip-path: polygon(100% 100%, 50% 47%, 49.4% 47.6%, 99.3% 100%);
+  clip-path: polygon(100% 100%, 50% 47%, 49.4% 47.6%, 99.3% 100%);
+}
+
+/* Solapa superior del sobre (gira al abrir) */
+.envelope__flap {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--wine-500) 0%, var(--wine-700) 80%, var(--wine-800) 100%);
+  -webkit-clip-path: polygon(0 0, 100% 0, 50% 56%);
+  clip-path: polygon(0 0, 100% 0, 50% 56%);
+  transform-origin: top center;
+  -webkit-transform-origin: top center;
+  transform: rotateX(0deg);
+  -webkit-transform: rotateX(0deg);
+  transition:
+    transform 0.78s var(--ease-elegant),
+    -webkit-transform 0.78s var(--ease-elegant),
+    filter 0.78s var(--ease-elegant),
+    z-index 0s linear 0.25s;
+  -webkit-backface-visibility: visible;
+  backface-visibility: visible;
+  z-index: 5;
+  pointer-events: none;
+  filter: drop-shadow(0 0.35rem 0.5rem rgba(20, 4, 6, 0.4));
+}
+
+.envelope__flap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  background: rgba(223, 194, 128, 0.48);
+  -webkit-clip-path: polygon(0 0, 0.9% 0, 50% 55.2%, 99.1% 0, 100% 0, 50% 56%);
+  clip-path: polygon(0 0, 0.9% 0, 50% 55.2%, 99.1% 0, 100% 0, 50% 56%);
+}
+
+/* Sello de lacre rojo borgoña con relieve */
+.envelope__seal {
+  position: absolute;
+  top: 53%;
+  left: 50%;
+  width: clamp(3rem, 12.5vw, 3.9rem);
+  height: clamp(3rem, 12.5vw, 3.9rem);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  -webkit-transform: translate(-50%, -50%) scale(1);
+  background: radial-gradient(circle at 34% 30%, #b13040 0%, #861d29 45%, #551019 100%);
+  border: 2px solid rgba(223, 194, 128, 0.75);
+  box-shadow:
+    0 0.3rem 0.75rem rgba(18, 3, 5, 0.55),
+    inset 0 2px 4px rgba(255, 224, 190, 0.25),
+    inset 0 -3px 6px rgba(32, 4, 8, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 6;
+  pointer-events: none;
+  transition:
+    transform 0.35s var(--ease-elegant),
+    -webkit-transform 0.35s var(--ease-elegant),
+    opacity 0.3s ease;
+}
+
+.envelope__seal-icon {
+  width: 72%;
+  height: 72%;
+  object-fit: contain;
+}
+
+/* Estado: sobre abriéndose */
+.envelope.is-opening .envelope__seal {
+  opacity: 0;
+  transform: translate(-50%, -68%) scale(0.8);
+  -webkit-transform: translate(-50%, -68%) scale(0.8);
+}
+
+.envelope.is-opening .envelope__flap {
+  transform: rotateX(180deg);
+  -webkit-transform: rotateX(180deg);
+  z-index: 1;
+  filter: drop-shadow(0 -0.15rem 0.3rem rgba(20, 4, 6, 0.2));
+}
+
+.envelope.is-opening .envelope__letter-preview {
+  transform: translate3d(0, -48%, 0);
+  -webkit-transform: translate3d(0, -48%, 0);
+  z-index: 2;
+}
+
+.envelope.is-opening .envelope__shadow {
+  opacity: 0.45;
+  transform: scaleX(0.95);
+}
+
+.envelope-hint {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-ui);
+  font-size: clamp(0.82rem, 2.8vw, 0.9rem);
+  letter-spacing: 0.08em;
+  color: rgba(241, 223, 174, 0.85);
+  text-align: center;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  animation: hintPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes hintPulse {
+  0%,
+  100% {
+    opacity: 0.68;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   VISTA 2: CARTA ABIERTA (Protagonista absoluta)
+   -------------------------------------------------------------------------- */
+.view--letter {
+  opacity: 0;
+  transform: translateY(1.75rem) scale(0.985);
+  max-width: 44rem;
+  margin: 0 auto;
+}
+
+.view--letter.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.letter-paper {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius-md);
+  padding: clamp(0.5rem, 2.4vw, 0.9rem);
+  background-color: var(--cream-100);
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.72) 0%, rgba(250, 243, 230, 0) 60%),
+    linear-gradient(180deg, var(--cream-50) 0%, var(--cream-100) 52%, var(--cream-200) 100%);
+  box-shadow: var(--shadow-paper);
+  color: var(--ink-900);
+}
+
+/* Marco doble fino dorado */
+.letter-frame {
+  position: relative;
+  border: 1px solid rgba(201, 162, 85, 0.62);
+  border-radius: 0.35rem;
+  padding: clamp(1.75rem, 6vw, 3.25rem) clamp(1.25rem, 6vw, 3.25rem);
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  word-break: break-word;
+}
+
+.letter-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0.35rem;
+  border: 1px solid rgba(102, 25, 36, 0.16);
+  border-radius: 0.2rem;
+  pointer-events: none;
+}
+
+/* Esquinas ornamentales del papel */
+.paper-corner {
+  position: absolute;
+  width: 0.95rem;
+  height: 0.95rem;
+  border-color: var(--gold-400);
+  border-style: solid;
+  border-width: 0;
+  pointer-events: none;
+}
+
+.paper-corner--tl {
+  top: 0.65rem;
+  left: 0.65rem;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+
+.paper-corner--tr {
+  top: 0.65rem;
+  right: 0.65rem;
+  border-top-width: 2px;
+  border-right-width: 2px;
+}
+
+.paper-corner--bl {
+  bottom: 0.65rem;
+  left: 0.65rem;
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+}
+
+.paper-corner--br {
+  bottom: 0.65rem;
+  right: 0.65rem;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+}
+
+/* Cabecera de la carta */
+.letter-header {
+  position: relative;
+  text-align: center;
+  margin-bottom: clamp(1.5rem, 4.5vw, 2.25rem);
+}
+
+.letter-emblem {
+  width: clamp(2.1rem, 7vw, 2.75rem);
+  height: auto;
+  margin: 0 auto 0.75rem;
+  filter: drop-shadow(0 1px 2px rgba(102, 25, 36, 0.18));
+}
+
+.letter-date {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-ui);
+  font-size: clamp(0.72rem, 2.4vw, 0.8rem);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--ink-500);
+}
+
+.letter-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(1.55rem, 5.5vw, 2.35rem);
+  line-height: 1.25;
+  color: var(--wine-700);
+  letter-spacing: 0.015em;
+}
+
+.letter-divider {
+  width: min(100%, 14rem);
+  height: auto;
+  margin: 1rem auto 0;
+}
+
+.letter-divider--small {
+  width: min(100%, 10rem);
+  margin: 0 auto 1.25rem;
+}
+
+/* Cuerpo de la carta (alta legibilidad y soporte para texto largo) */
+.letter-body {
+  font-size: clamp(1rem, 3.3vw, 1.125rem);
+  line-height: 1.82;
+  color: var(--ink-900);
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+.letter-salutation {
+  margin: 0 0 1.15rem;
+  font-size: clamp(1.1rem, 3.7vw, 1.28rem);
+  font-style: italic;
+  color: var(--wine-700);
+}
+
+.letter-body p {
+  margin: 0 0 1.2rem;
+}
+
+.letter-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* Bloque destacado opcional */
+.letter-quote {
+  margin: 1.65rem auto;
+  padding: 0.9rem 1.25rem;
+  border-left: 3px solid var(--gold-400);
+  background-color: rgba(201, 162, 85, 0.09);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-style: italic;
+  color: var(--ink-700);
+}
+
+/* Cierre y firma */
+.letter-footer {
+  margin-top: clamp(1.85rem, 5vw, 2.65rem);
+  text-align: center;
+}
+
+.letter-closing {
+  margin: 0 0 0.45rem;
+  font-size: clamp(1rem, 3.3vw, 1.12rem);
+  font-style: italic;
+  color: var(--ink-700);
+}
+
+.letter-signature {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: clamp(1.65rem, 6vw, 2.25rem);
+  line-height: 1.3;
+  color: var(--wine-700);
+}
+
+.letter-ps {
+  margin: 1.5rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px dashed rgba(201, 162, 85, 0.45);
+  font-size: clamp(0.9rem, 2.9vw, 0.98rem);
+  font-style: italic;
+  color: var(--ink-500);
+  text-align: left;
+}
+
+/* Acciones debajo de la carta */
+.letter-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  min-width: 11rem;
+  padding: 0.7rem 1.45rem;
+  border: 1px solid rgba(223, 194, 128, 0.58);
+  border-radius: 999px;
+  background-color: rgba(14, 34, 28, 0.78);
+  color: var(--gold-200);
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background-color: rgba(102, 25, 36, 0.72);
+  border-color: var(--gold-200);
+}
+
+.btn-secondary:active {
+  transform: scale(0.98);
+}
+
+/* --------------------------------------------------------------------------
+   BREAKPOINTS: TABLET Y ESCRITORIO
+   -------------------------------------------------------------------------- */
+@media (min-width: 36rem) {
+  .motion-toggle__label {
+    display: inline;
+  }
+
+  .stage {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 5rem);
+    padding-right: calc(env(safe-area-inset-right, 0px) + 2rem);
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 3.5rem);
+    padding-left: calc(env(safe-area-inset-left, 0px) + 2rem);
+  }
+
+  .light:nth-child(n + 8) {
+    display: block;
+  }
+
+  .letter-body {
+    text-align: justify;
+  }
+
+  .letter-salutation {
+    text-align: left;
+  }
+}
+
+@media (min-width: 64rem) {
+  .corner-pine {
+    opacity: 0.58;
+  }
+
+  .envelope-wrapper {
+    max-width: 28rem;
+  }
+}
+
+/* Pantallas muy pequeñas (ej. iPhone SE 320px o landscape móvil bajo) */
+@media (max-height: 32rem) and (orientation: landscape) {
+  .stage {
+    justify-content: flex-start;
+    padding-top: calc(env(safe-area-inset-top, 0px) + 3.5rem);
+  }
+
+  .envelope-wrapper {
+    max-width: 19rem;
+    padding-top: 2rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   ACCESIBILIDAD: MOVIMIENTO REDUCIDO
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .light,
+  .envelope-wrapper,
+  .envelope-hint {
+    animation: none !important;
+  }
+
+  .view,
+  .envelope__flap,
+  .envelope__seal,
+  .envelope__letter-preview,
+  .envelope__shadow,
+  .btn-secondary,
+  .motion-toggle {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   ESTILOS DE IMPRESIÓN
+   -------------------------------------------------------------------------- */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .snow-canvas,
+  .lights,
+  .corner-pine,
+  .motion-toggle,
+  .view--envelope,
+  .letter-actions {
+    display: none !important;
+  }
+
+  .view--letter,
+  .view--letter[hidden] {
+    display: block !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .letter-paper {
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
+}
